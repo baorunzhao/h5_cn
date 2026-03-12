@@ -1,0 +1,2752 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>蜂饶出海 Rich Bee - 让中国制造走向世界</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --honey: #F2A922;
+    --honey-dark: #E09000;
+    --honey-light: #FFF6E0;
+    --honey-glow: #FFD97D;
+    --ink: #1A1A2E;
+    --ink-light: #3D3D5C;
+    --ink-muted: #8C8478;
+    --cloud: #FBF8F3;
+    --white: #FFFFFF;
+    --mint: #E8F5EE;
+    --mint-dark: #2ECC71;
+    --blue-soft: #EBF0FF;
+    --blue-accent: #4A6CF7;
+    --border: #E8E2D8;
+    --shadow-sm: 0 2px 10px rgba(26,26,46,0.08);
+    --shadow-md: 0 8px 28px rgba(26,26,46,0.10);
+    --shadow-lg: 0 16px 48px rgba(26,26,46,0.14);
+    --radius: 16px;
+    --radius-sm: 12px;
+    --radius-xs: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', 'DM Sans', -apple-system, sans-serif;
+    background: var(--cloud);
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 430px;
+    margin: 0 auto;
+    background: var(--cloud);
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    height: 3px;
+    z-index: 999;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--honey), var(--honey-glow));
+    transition: width 0.1s linear;
+  }
+
+  /* ===== HERO (MERGED) ===== */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    min-height: 100vh; /* fallback */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px 80px;
+    background:
+      radial-gradient(120% 85% at 90% -10%, rgba(242,169,34,0.12), rgba(242,169,34,0)),
+      radial-gradient(90% 68% at 10% 110%, rgba(242,169,34,0.15), rgba(242,169,34,0)),
+      linear-gradient(165deg, #FFFCF6 0%, #FFF8ED 38%, #FFF2DC 100%);
+    overflow: hidden;
+    --glass-x: 50%;
+    --glass-y: 40%;
+    --glass-tilt-x: 0deg;
+    --glass-tilt-y: 0deg;
+  }
+  .hero .hero-content {
+    position: relative; z-index: 2; text-align: center;
+  }
+  .hero-logo-wrap {
+    display: flex; justify-content: center; margin-bottom: 32px;
+  }
+  .hero-logo-wrap .hero-logo-img {
+    width: min(42%, 180px); height: auto;
+    display: block; object-fit: contain;
+    filter: drop-shadow(0 8px 24px rgba(26,26,46,0.10));
+  }
+  .hero h1 { text-align: center; }
+  .hero .hero-desc {
+    text-align: left; margin-left: auto; margin-right: auto; max-width: 360px;
+  }
+  .hero .hero-trust { justify-content: center; }
+  .hero-scroll-cta {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 100px;
+    border: 1px solid rgba(10,20,38,0.1);
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: center;
+    gap: 6px;
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    z-index: 997;
+    transition: opacity 0.3s ease;
+    box-shadow: 0 2px 12px rgba(26,26,46,0.08);
+  }
+  .hero-scroll-cta svg {
+    flex-shrink: 0;
+    animation: ctaArrowBounce 1.5s ease-in-out infinite;
+  }
+  @keyframes ctaArrowBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(3px); }
+  }
+  .hero-scroll-cta.hidden { opacity: 0; pointer-events: none; }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--cloud));
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero .hero-stats { max-width: 360px; margin-left: auto; margin-right: auto; }
+  .hero .hero-liquid {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 10px;
+    bottom: 10px;
+    border-radius: 26px;
+    pointer-events: none;
+    z-index: 1;
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    background:
+      radial-gradient(220px 160px at var(--glass-x) var(--glass-y), rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0) 100%),
+      linear-gradient(140deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.08) 48%, rgba(255, 255, 255, 0.18));
+    backdrop-filter: blur(14px) saturate(132%);
+    -webkit-backdrop-filter: blur(14px) saturate(132%);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.42), 0 16px 34px rgba(32, 46, 82, 0.12);
+    transform: perspective(900px) rotateX(var(--glass-tilt-y)) rotateY(var(--glass-tilt-x));
+    transition: transform 120ms ease-out, background 180ms ease-out;
+    will-change: transform, background;
+  }
+  .hero-liquid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255,255,255,0.46), rgba(255,255,255,0.08) 34%, rgba(255,255,255,0.22));
+    mix-blend-mode: screen;
+    opacity: 0.5;
+  }
+  .hero-bg-art {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .hero-bg-art .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(6px);
+    mix-blend-mode: multiply;
+    opacity: 0.42;
+    animation: heroFloat 10s ease-in-out infinite alternate;
+  }
+  .hero-bg-art .b1 {
+    width: 230px; height: 230px;
+    top: -56px; right: -30px;
+    background: radial-gradient(circle at 35% 35%, rgba(242, 169, 34, 0.38), rgba(242, 169, 34, 0));
+    animation-duration: 12s;
+  }
+  .hero-bg-art .b2 {
+    width: 200px; height: 200px;
+    bottom: -72px; left: -46px;
+    background: radial-gradient(circle at 65% 40%, rgba(255, 194, 84, 0.58), rgba(255, 194, 84, 0));
+    animation-duration: 9.6s;
+  }
+  .hero-bg-art .b3 {
+    width: 160px; height: 160px;
+    top: 28%; left: 42%;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 215, 130, 0.32), rgba(255, 215, 130, 0));
+    animation-duration: 11.5s;
+  }
+  @keyframes heroFloat {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(12px, -10px, 0) scale(1.06); }
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .hero-orb.o1 {
+    width: 180px; height: 180px;
+    top: -50px; right: -50px;
+    background: radial-gradient(circle, rgba(242,169,34,0.09) 0%, transparent 70%);
+  }
+  .hero-orb.o2 {
+    width: 120px; height: 120px;
+    bottom: 20px; left: -40px;
+    background: radial-gradient(circle, rgba(74,108,247,0.07) 0%, transparent 70%);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--honey), #E09000);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 4px 14px rgba(242,169,34,0.3);
+  }
+
+  .brand-text .cn {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 1px;
+    display: block;
+    line-height: 1.2;
+  }
+  .brand-text .en {
+    font-family: 'DM Sans';
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 5px 12px;
+    font-size: 10px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  .hero-badge .dot {
+    width: 5px; height: 5px;
+    background: var(--mint-dark);
+    border-radius: 50%;
+    animation: blink 2s ease infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero h1 {
+    font-size: 31px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 20px;
+    letter-spacing: 0.2px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--honey);
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--ink-muted);
+    max-width: 96%;
+  }
+  .hero-trust {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hero-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: 100px;
+    border: 1px solid rgba(221, 223, 230, 0.78);
+    background: rgba(255, 255, 255, 0.72);
+    font-size: 10.5px;
+    color: var(--ink-light);
+  }
+  .hero-chip i {
+    font-style: normal;
+    color: var(--honey-dark);
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .h-stat {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: var(--radius-xs);
+    padding: 14px 8px;
+    text-align: center;
+    box-shadow: 0 8px 18px rgba(26, 26, 46, 0.08);
+  }
+  .h-stat .n {
+    font-family: 'DM Sans';
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .h-stat .n .u {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--honey);
+  }
+  .h-stat .l {
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero .hero-liquid {
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* ===== SECTION SYSTEM ===== */
+  .sec {
+    padding: 48px 24px;
+  }
+  .sec-head {
+    margin-bottom: 24px;
+  }
+  .sec-tag {
+    font-family: 'DM Sans';
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--honey);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .sec-title {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .sec-sub {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    margin-top: 6px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about { background: var(--white); }
+  .about-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink-light);
+    margin-bottom: 20px;
+  }
+  .about-text strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ===== CORE VALUES ===== */
+  .values-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .val-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 16px;
+    background: var(--cloud);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+  .val-icon {
+    width: 44px; height: 44px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .val-icon.c1 { background: linear-gradient(135deg, #FFF3D6, #FFE8B0); }
+  .val-icon.c2 { background: linear-gradient(135deg, #EBF0FF, #D0DBFF); }
+  .val-icon.c3 { background: linear-gradient(135deg, #E8F5EE, #C5EADA); }
+  .val-body h4 {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .val-body p {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  /* ===== WORK FLOW ===== */
+  .flow { background: linear-gradient(180deg, var(--cloud), var(--white)); padding-top: 28px; padding-bottom: 28px; }
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    position: relative;
+  }
+  .flow-steps::before { display: none; }
+  .flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 16px 10px;
+    background: var(--cloud);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    position: relative;
+    gap: 8px;
+  }
+  .flow-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans';
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .flow-num.s1 { background: var(--white); color: var(--ink-muted); border: 2px solid var(--border); }
+  .flow-num.s2 { background: var(--honey-light); color: var(--honey-dark); border: 2px solid var(--honey); }
+  .flow-num.s3 { background: var(--honey); color: var(--white); box-shadow: 0 4px 12px rgba(242,169,34,0.3); }
+  .flow-info h4 {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .flow-info p {
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  /* ===== PRICING / SERVICE GUIDE ===== */
+  .pricing{background:var(--cloud);position:relative;overflow:hidden;padding-top:24px}
+  .pricing .sec-head{position:relative;z-index:2}
+  .prc-row{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--white);border-radius:var(--radius-xs);border:1px solid var(--border);transition:all .2s}
+  .prc-row:active{transform:scale(.985);background:#f4f3ef}
+  .prc-row.prc-hl{background:var(--honey-light);border-color:rgba(242,169,34,.25)}
+  .prc-row.prc-hl .prc-row-price{color:var(--honey-dark)}
+  .prc-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;background:var(--honey)}
+  .prc-row-info{flex:1;min-width:0}
+  .prc-row-name{font-size:13.5px;font-weight:700;color:var(--ink)}
+  .prc-row-sub{font-size:11px;color:var(--ink-light);margin-top:2px;line-height:1.45}
+  .prc-row-cycle{font-size:10px;color:var(--ink-muted);margin-top:2px}
+  .prc-row-right{text-align:right;flex-shrink:0}
+  .prc-row-price{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
+  .prc-row-orig{font-size:9.5px;color:var(--ink-muted);text-decoration:line-through;opacity:.65}
+  @media(hover:hover){.prc-row:hover{background:#f4f3ef;border-color:rgba(0,0,0,.08)}}
+
+  /* ===== VIDEO SHOWCASE ===== */
+  .videos { background: var(--cloud); }
+  .video-scroll {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+    margin: 0 -24px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .video-scroll::-webkit-scrollbar { display: none; }
+  .video-scroll { cursor: grab; user-select: none; }
+  .video-scroll.dragging { cursor: grabbing; scroll-snap-type: none; }
+  .video-card {
+    flex-shrink: 0;
+    width: 200px;
+    scroll-snap-align: start;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--ink);
+    box-shadow: var(--shadow-md);
+    position: relative;
+  }
+  .video-card.wide {
+    width: 340px;
+  }
+  .video-wrapper {
+    width: 200px;
+    height: 266px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .video-card.wide .video-wrapper {
+    width: 340px;
+    height: 191px; /* 16:9 */
+  }
+  .video-card.wide .video-player {
+    object-fit: cover;
+    object-position: center center;
+  }
+  .video-card.wide .video-cover {
+    background-size: cover;
+    background-position: center center;
+  }
+  .video-card.wide .video-label {
+    padding: 14px 12px 12px;
+  }
+  /* 重播按钮 */
+  .replay-btn {
+    position: absolute;
+    z-index: 5;
+    bottom: 52px;
+    right: 10px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.2);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    backdrop-filter: blur(4px);
+  }
+  .replay-btn:hover { background: rgba(0,0,0,0.7); transform: scale(1.1); }
+  .replay-btn::after {
+    content: '';
+    width: 14px; height: 14px;
+    border: 2px solid var(--white);
+    border-radius: 50%;
+    border-right-color: transparent;
+    position: relative;
+  }
+  .replay-btn::before {
+    content: '';
+    position: absolute;
+    width: 0; height: 0;
+    border-left: 5px solid var(--white);
+    border-top: 3px solid transparent;
+    border-bottom: 3px solid transparent;
+    top: 7px; right: 7px;
+  }
+  .replay-btn.visible { display: flex; }
+  /* 静音按钮 */
+  .mute-btn {
+    position: absolute;
+    z-index: 5;
+    bottom: 52px;
+    left: 10px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.2);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    backdrop-filter: blur(4px);
+  }
+  .mute-btn:hover { background: rgba(0,0,0,0.7); transform: scale(1.1); }
+  .mute-btn.visible { display: flex; }
+  .mute-btn svg { width: 16px; height: 16px; fill: white; }
+  /* 封面层 */
+  .video-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    transition: opacity 0.4s ease;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  .video-cover.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* 封面背景层 */
+  .cover-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: rgba(0,0,0,0.35);
+  }
+  .cover-bg .cb-layer1 {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  .cover-bg .cb-layer2 {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  /* 封面装饰元素 */
+  .cover-deco {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 1;
+    opacity: 0.12;
+  }
+  .cover-deco.d1 {
+    width: 120px; height: 120px;
+    top: -30px; right: -30px;
+    background: radial-gradient(circle, var(--honey) 0%, transparent 70%);
+  }
+  .cover-deco.d2 {
+    width: 80px; height: 80px;
+    bottom: 40px; left: -20px;
+    background: radial-gradient(circle, var(--honey-glow) 0%, transparent 70%);
+  }
+  /* 蜂巢纹理 */
+  .cover-pattern {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='52' viewBox='0 0 60 52' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 15v22L30 52 0 37V15z' fill='none' stroke='%23F2A922' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 30px 26px;
+  }
+  /* 封面行业标签 */
+  .cover-tag {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--honey-glow);
+    background: rgba(242,169,34,0.15);
+    border: 1px solid rgba(242,169,34,0.2);
+    margin-bottom: 8px;
+  }
+  /* 封面视频标题 */
+  .cover-title {
+    position: relative;
+    z-index: 2;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    text-align: center;
+    line-height: 1.4;
+    padding: 0 14px;
+    margin-bottom: 18px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+  /* 播放按钮 */
+  .play-btn {
+    position: relative;
+    z-index: 2;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--honey), var(--honey-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 4px 20px rgba(242,169,34,0.4);
+  }
+  .play-btn:hover { transform: scale(1.08); box-shadow: 0 6px 28px rgba(242,169,34,0.5); }
+  .play-btn:active { transform: scale(0.95); }
+  .play-btn.loading{pointer-events:none}
+  .play-btn.loading::after{display:none}
+  .play-btn.loading::before{content:'';width:20px;height:20px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:btnSpin .6s linear infinite}
+  @keyframes btnSpin{to{transform:rotate(360deg)}}
+  .play-btn::after {
+    content: '';
+    width: 0; height: 0;
+    border-left: 16px solid var(--white);
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    margin-left: 4px;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.15));
+  }
+  /* 脉冲动画 */
+  .play-pulse {
+    position: absolute;
+    z-index: 1;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    border: 2px solid rgba(242,169,34,0.3);
+    animation: pulse-ring 2s ease-out infinite;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    margin-top: 8px;
+  }
+  @keyframes pulse-ring {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+  }
+  /* 封面底部信息 */
+  .video-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 14px 12px 12px;
+    z-index: 4;
+    background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.65) 100%);
+  }
+  .video-label .v-title {
+    font-size: 13px;
+    color: var(--white);
+    font-weight: 600;
+    line-height: 1.35;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  .video-label .v-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+  }
+  .video-label .v-dur {
+    font-family: 'DM Sans';
+    font-size: 10px;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .video-label .v-bee {
+    font-size: 9px;
+    color: var(--honey-glow);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  /* 视频本体 */
+  .video-player {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: #000;
+  }
+  .video-tip {
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  /* 封面颜色主题 */
+  .theme-lighting .cb-layer1 { background: linear-gradient(160deg, #1e3a5f 0%, #0d1b2e 100%); }
+  .theme-lighting .cb-layer2 { background: linear-gradient(45deg, rgba(255,217,125,0.1) 0%, transparent 60%); }
+
+  .theme-outdoor .cb-layer1 { background: linear-gradient(160deg, #1e3a2e 0%, #0d2e1a 100%); }
+  .theme-outdoor .cb-layer2 { background: linear-gradient(45deg, rgba(46,204,113,0.08) 0%, transparent 60%); }
+
+  .theme-electronics .cb-layer1 { background: linear-gradient(160deg, #1a2e3a 0%, #0d1e2a 100%); }
+  .theme-electronics .cb-layer2 { background: linear-gradient(45deg, rgba(74,108,247,0.08) 0%, transparent 60%); }
+
+  .theme-cabinet .cb-layer1 { background: linear-gradient(160deg, #3a3a2e 0%, #2e2e1a 100%); }
+  .theme-cabinet .cb-layer2 { background: linear-gradient(45deg, rgba(242,169,34,0.06) 0%, transparent 60%); }
+
+  .theme-clothing .cb-layer1 { background: linear-gradient(160deg, #3a2e3e 0%, #1e1a2e 100%); }
+  .theme-clothing .cb-layer2 { background: linear-gradient(45deg, rgba(242,169,34,0.08) 0%, transparent 60%); }
+
+  .theme-automation .cb-layer1 { background: linear-gradient(160deg, #1a1a3e 0%, #0d0d2e 100%); }
+  .theme-automation .cb-layer2 { background: linear-gradient(45deg, rgba(74,108,247,0.1) 0%, transparent 60%); }
+
+  .theme-ip .cb-layer1 { background: linear-gradient(160deg, #2e1a3a 0%, #1a0d2e 100%); }
+  .theme-ip .cb-layer2 { background: linear-gradient(45deg, rgba(242,169,34,0.1) 0%, transparent 60%); }
+
+  /* ===== CASE STUDIES ===== */
+  .cases { background: var(--cloud); }
+
+  /* ===== SAFARI CASE CARDS ===== */
+  .case-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .case-card {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--cloud);
+    border: 1px solid var(--border);
+  }
+  .case-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .case-card-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .case-card-header h3 .case-tag {
+    margin-bottom: 0;
+  }
+  .case-card-header .prc-chevron {
+    transition: transform 0.3s ease;
+  }
+  .case-card.open .case-card-header .prc-chevron {
+    transform: rotate(180deg);
+  }
+  .case-card-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .case-card.open .case-card-body {
+    max-height: 1200px;
+  }
+  .case-card-inner {
+    padding: 0 18px 18px;
+  }
+  /* Hide cases 2-5 until expanded */
+  .case-stack .case-card:nth-child(n+2) {
+    display: none;
+  }
+  .cases-expanded .case-stack .case-card:nth-child(n+2) {
+    display: block;
+  }
+  .case-expand-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    background: none;
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--ink-light);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .case-expand-btn:active {
+    border-color: var(--honey);
+    color: var(--honey-dark);
+  }
+  .cases-expanded .case-expand-btn { display: none; }
+  /* Safari browser frame */
+  .safari-frame {
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #d2d2d7;
+    position: relative;
+  }
+  .safari-bar {
+    height: 36px;
+    background: linear-gradient(180deg, #ECECEE 0%, #DDDDE0 100%);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 8px;
+    border-bottom: 1px solid #c8c8cc;
+    position: relative;
+  }
+  .safari-dots {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .safari-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 0.5px solid rgba(0,0,0,0.12);
+  }
+  .safari-dot.r { background: #FF5F57; }
+  .safari-dot.y { background: #FEBC2E; }
+  .safari-dot.g { background: #28C840; }
+  .safari-url {
+    flex: 1;
+    height: 22px;
+    background: #fff;
+    border-radius: 6px;
+    border: 1px solid #c8c8cc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #86868b;
+    overflow: hidden;
+    padding: 0 8px;
+  }
+  .safari-url .lock-icon {
+    font-size: 9px;
+    color: #86868b;
+  }
+  .safari-url .url-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 11px;
+    color: #3a3a3c;
+  }
+  .safari-share {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #007AFF;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  /* 网站内容区 */
+  .safari-content {
+    position: relative;
+    overflow: hidden;
+  }
+  .safari-content .site-scroll {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .safari-content .site-scroll::-webkit-scrollbar { display: none; }
+  .safari-content .site-page {
+    flex-shrink: 0;
+    width: 100%;
+    scroll-snap-align: start;
+  }
+  .safari-content .site-page img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  /* 页码指示器 */
+  .site-dots {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 0;
+    background: #f5f5f7;
+    border-top: 1px solid #e8e8ed;
+  }
+  .site-dots span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #c7c7cc;
+  }
+  .site-dots span.active {
+    background: #007AFF;
+    width: 14px;
+    border-radius: 3px;
+  }
+  /* 询盘浮层 */
+  .inquiry-float {
+    position: absolute;
+    bottom: 12px;
+    right: 10px;
+    width: 56%;
+    max-width: 200px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.22), 0 0 0 0.5px rgba(0,0,0,0.08);
+    z-index: 2;
+    background: #fff;
+    animation: inquiryPop 0.5s ease 1s both;
+  }
+  .inquiry-float img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .inquiry-badge {
+    position: absolute;
+    top: -6px;
+    right: -4px;
+    background: #FF3B30;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(255,59,48,0.4);
+    z-index: 3;
+  }
+  @keyframes inquiryPop {
+    from { opacity: 0; transform: translateY(10px) scale(0.92); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  /* 案例信息栏 */
+  .case-body {
+    padding: 16px;
+  }
+  .case-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--blue-accent);
+    background: var(--blue-soft);
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 8px;
+  }
+  .case-tag.orange { color: var(--honey-dark); background: var(--honey-light); }
+  .case-tag.green { color: #1B9E5A; background: var(--mint); }
+  .case-tag.purple { color: #7B61FF; background: #F0ECFF; }
+  .case-tag.red { color: #E84545; background: #FFF0F0; }
+  .case-quote {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-light);
+    margin-bottom: 12px;
+  }
+  .case-metrics {
+    display: flex;
+    gap: 16px;
+  }
+  .cm .cm-val {
+    font-family: 'DM Sans';
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--mint-dark);
+  }
+  .cm .cm-lab {
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+
+  /* ===== TEAM ===== */
+  .team {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    margin-top: 32px;
+  }
+  .team::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--cloud), transparent);
+    z-index: 3;
+    pointer-events: none;
+  }
+  /* 视频背景层 */
+  .team-video-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .team-video-bg video {
+    position: absolute;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+  .team-video-bg video.active { opacity: 1; }
+  .team-video-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(7, 12, 20, 0.56), rgba(10, 16, 28, 0.68));
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 1;
+  }
+  /* 团队内容层 */
+  .team .sec-head,
+  .team .team-grid {
+    position: relative;
+    z-index: 2;
+  }
+  .team .sec-tag { color: rgba(255,255,255,0.88); }
+  .team .sec-title { color: var(--white); }
+  .team .sec-sub { color: rgba(255,255,255,0.7); }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .t-card {
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: var(--radius-sm);
+    padding: 20px 14px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);
+  }
+  .t-avatar {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+  }
+  .t-avatar svg {
+    width: 24px; height: 24px;
+  }
+  .t-avatar.a1 { background: linear-gradient(135deg, #FFF3D6, #FFE4A0); }
+  .t-avatar.a2 { background: linear-gradient(135deg, #EBF0FF, #C8D6FF); }
+  .t-avatar.a3 { background: linear-gradient(135deg, #E8F5EE, #B8E6CC); }
+  .t-avatar.a4 { background: linear-gradient(135deg, #FFF0F0, #FFD4D4); }
+  .t-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .t-role {
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .t-desc {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.55;
+  }
+
+  /* ===== TEAM PHOTOS ===== */
+  .team-photos {
+    position: relative;
+    overflow: hidden;
+    background: var(--cloud);
+    padding-top: 0;
+  }
+  .team-photos::before {
+    content: '';
+    display: block;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--ink), var(--cloud));
+    margin: 0 -24px;
+    margin-bottom: 32px;
+  }
+  .team-photos .sec-head,
+  .team-thumb-wall {
+    position: relative;
+    z-index: 2;
+  }
+  .team-keyword-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .team-keyword-bg span {
+    position: absolute;
+    color: rgba(10, 20, 38, 0.075);
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    animation: kwDrift 12s ease-in-out infinite alternate;
+  }
+  .team-keyword-bg .kw-lg { font-size: 30px; }
+  .team-keyword-bg .kw-md { font-size: 22px; }
+  .team-keyword-bg .kw-sm { font-size: 16px; }
+  @keyframes kwDrift {
+    from { transform: translateX(-18px); }
+    to { transform: translateX(24px); }
+  }
+
+  /* ===== TEAM THUMB WALL ===== */
+  .team-thumb-wall {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    max-width: 260px;
+    margin: 0 auto;
+  }
+  .team-thumb-item {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    opacity: 1;
+    transform: none;
+    transition: none;
+    cursor: pointer;
+  }
+  .team-thumb-item.active {
+    opacity: 1;
+    transform: none;
+    border-color: rgba(255, 255, 255, 0.06);
+    box-shadow: none;
+    z-index: 1;
+  }
+  .team-thumb-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: none;
+  }
+  .team-thumb-item .team-thumb-art {
+    position: absolute;
+    inset: 0;
+    display: none;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255, 119, 119, 0.45), transparent 42%),
+      radial-gradient(circle at 80% 26%, rgba(255, 211, 92, 0.36), transparent 38%),
+      radial-gradient(circle at 50% 78%, rgba(114, 208, 255, 0.35), transparent 42%),
+      linear-gradient(135deg, #1d2445, #3f2459 60%, #1b3f63);
+    background-size: 120% 120%;
+    animation: artFlow 4.2s linear infinite alternate;
+    opacity: 0.95;
+    z-index: 2;
+  }
+  .team-thumb-item.mode-art .team-thumb-art {
+    display: block;
+  }
+  .team-thumb-item.mode-art video {
+    opacity: 0.08;
+  }
+  .team-thumb-item.mode-cartoon video {
+    filter: saturate(1.6) contrast(1.18) brightness(1.06) hue-rotate(-8deg);
+  }
+  .team-thumb-item.mode-abstract video {
+    filter: saturate(1.35) contrast(1.1) blur(0.7px) hue-rotate(24deg);
+    transform: scale(1.03);
+  }
+  @keyframes artFlow {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+  }
+  .team-thumb-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.16));
+    pointer-events: none;
+  }
+
+  /* ===== INDUSTRIES ===== */
+  .industries { background: var(--cloud); }
+  .ind-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ind-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 14px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 12.5px;
+    color: var(--ink-light);
+    font-weight: 500;
+  }
+
+  /* ===== CTA ===== */
+  .cta {
+    padding: 44px 24px 56px;
+    background: linear-gradient(180deg, var(--cloud) 0%, #FFF3DC 100%);
+    text-align: center;
+  }
+  .cta h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  .cta-desc {
+    font-size: 13px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .cta-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--honey), #E09000);
+    color: var(--white);
+    border: none;
+    border-radius: 100px;
+    padding: 15px 32px;
+    font-size: 17px;
+    font-weight: 600;
+    font-family: 'DM Sans', 'Noto Sans SC', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 8px 28px rgba(242,169,34,0.35);
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+  .cta-phone:active { transform: scale(0.96); }
+  .cta-wechat {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .cta-wechat-icon {
+    width: 22px; height: 22px;
+    background: #07C160;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+  .cta-trust {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+  .cta-trust span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .cta-qr {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .qr-placeholder {
+    width: 220px; height: 292px;
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-xs);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .cta-qr-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .qr-inner {
+    width: 96px; height: 96px;
+    background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans';
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 2px;
+  }
+  .qr-tip {
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    padding: 24px;
+    text-align: center;
+    border-top: none;
+    background: #FFF3DC;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .footer-logo {
+    width: 112px;
+    max-width: 42vw;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+  .footer-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .footer-co {
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    margin-bottom: 3px;
+  }
+  .footer-copy {
+    font-size: 9.5px;
+    color: var(--ink-muted);
+    opacity: 0.5;
+  }
+
+  /* ===== SERVICE FLOW TIMELINE ===== */
+  .service-flow { background: var(--cloud); padding-bottom: 0; }
+  .flow-timeline { display: flex; flex-direction: column; }
+  .flow-tl-item { display: flex; gap: 16px; position: relative; }
+  .flow-tl-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 40px; }
+  .flow-tl-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Sans'; font-size: 12px; font-weight: 700;
+    background: var(--white); color: var(--ink-muted);
+    border: 2px solid var(--border); flex-shrink: 0; z-index: 1;
+  }
+  .flow-tl-num.active {
+    background: linear-gradient(135deg, var(--honey), var(--honey-dark));
+    color: var(--white); border-color: var(--honey);
+    box-shadow: 0 4px 12px rgba(242,169,34,0.3);
+  }
+  .flow-tl-line { width: 2px; flex: 1; background: var(--border); min-height: 20px; }
+  .flow-tl-item.last .flow-tl-line { display: none; }
+  .flow-tl-body { padding-bottom: 28px; flex: 1; }
+  .flow-tl-body h4 { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 4px; line-height: 36px; }
+  .flow-tl-body p { font-size: 13px; color: var(--ink-muted); line-height: 1.7; }
+  .flow-tl-item.last .flow-tl-body { padding-bottom: 0; }
+
+  /* ===== CUSTOMER REVIEWS ===== */
+  /* ===== ACCORDION PRICING ===== */
+  .prc-accordion { display: flex; flex-direction: column; gap: 8px; }
+  .prc-group {
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    overflow: hidden; background: var(--cloud);
+  }
+  .prc-group-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; cursor: pointer; user-select: none;
+    transition: background 0.2s; -webkit-tap-highlight-color: transparent;
+  }
+  .prc-group-header:active { background: rgba(0,0,0,0.03); }
+  .prc-group-header h3 { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .prc-group-header .prc-count {
+    font-size: 11px; color: var(--ink-muted); font-weight: 500; margin-left: 6px;
+  }
+  .prc-group-header .prc-arrow {
+    width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s ease;
+  }
+  .prc-group-header .prc-arrow::after {
+    content: ''; width: 8px; height: 8px;
+    border-right: 2px solid var(--ink-muted); border-bottom: 2px solid var(--ink-muted);
+    transform: rotate(45deg); display: block;
+  }
+  .prc-group.open .prc-group-header .prc-arrow { transform: rotate(180deg); }
+  .prc-group-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+  .prc-group.open .prc-group-body { max-height: 600px; }
+  .prc-group-items { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 6px; }
+
+  /* Free diagnosis CTA highlight */
+  .prc-group.prc-cta {
+    background: linear-gradient(135deg, #FFF8ED 0%, #FFF2DC 100%);
+    border: 2px solid var(--honey);
+  }
+  .prc-cta .prc-group-header h3 {
+    color: var(--honey-dark);
+  }
+  .prc-cta .prc-group-header .prc-arrow::after {
+    border-color: var(--honey-dark);
+  }
+  .prc-cta-btn {
+    display: block;
+    margin: 0 16px 14px;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--honey), var(--honey-dark));
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+  }
+  .prc-cta-btn span {
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.85;
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* ===== INDUSTRY ICON DOT ===== */
+  .ind-icon {
+    width: 8px; height: 8px; border-radius: 50%;
+    display: inline-block; flex-shrink: 0; font-style: normal;
+  }
+
+  /* ===== FLOATING CONTACT BUTTON ===== */
+  .float-contact {
+    position: fixed; bottom: 28px;
+    right: max(calc((100vw - 430px) / 2 + 16px), 16px);
+    z-index: 998; opacity: 0; transform: translateY(20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: none;
+  }
+  .float-contact.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .float-btn {
+    width: 52px; height: 52px; border-radius: 50%; border: none;
+    background: linear-gradient(135deg, var(--honey), var(--honey-dark));
+    box-shadow: 0 4px 20px rgba(242,169,34,0.4);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .float-btn:active { transform: scale(0.92); }
+  .float-panel {
+    position: absolute; bottom: 62px; right: 0; min-width: 180px;
+    background: var(--white); border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+    padding: 8px; display: none; flex-direction: column; gap: 4px;
+  }
+  .float-panel.open { display: flex; animation: floatPanelIn 0.25s ease; }
+  @keyframes floatPanelIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .float-option {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: var(--radius-xs);
+    font-size: 13px; font-weight: 500; color: var(--ink);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .float-option:active { background: var(--cloud); }
+  .float-opt-icon {
+    width: 28px; height: 28px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .phone-icon { background: linear-gradient(135deg, var(--honey-light), #FFE4A0); color: var(--honey-dark); }
+  .wechat-icon { background: #07C160; color: white; font-size: 12px; font-weight: 700; }
+
+  /* ===== ANIMATIONS ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.vis {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .anim { opacity: 0; animation-fill-mode: forwards; }
+  .anim.a1 { animation: fadeUp 0.5s ease 0.15s forwards; }
+  .anim.a2 { animation: fadeUp 0.5s ease 0.25s forwards; }
+  .anim.a3 { animation: fadeUp 0.5s ease 0.35s forwards; }
+  .anim.a4 { animation: fadeUp 0.5s ease 0.45s forwards; }
+  .anim.a5 { animation: fadeUp 0.5s ease 0.55s forwards; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="progress-bar"><div class="progress-fill" id="pbar"></div></div>
+
+  <!-- ===== HERO (MERGED) ===== -->
+  <section class="hero" id="heroSection">
+    <div class="hero-bg-art" aria-hidden="true">
+      <i class="blob b1"></i>
+      <i class="blob b2"></i>
+      <i class="blob b3"></i>
+    </div>
+    <div class="hero-liquid" aria-hidden="true"></div>
+    <div class="hero-orb o1"></div>
+    <div class="hero-orb o2"></div>
+
+    <div class="hero-content">
+      <div class="hero-logo-wrap anim a1">
+        <img class="hero-logo-img" src="./assets/root-media/layout-combo.png" alt="蜂饶出海 Rich Bee">
+      </div>
+      <h1 class="anim a2">让中国制造<br>被<em>全世界</em>看见</h1>
+      <p class="hero-desc anim a3">&emsp;&emsp;专注帮助中国制造企业拓展海外市场的跨境贸易服务商。通过海外社媒运营、品牌内容制作与全平台管理，帮工厂直达全球采购商。</p>
+      <div class="hero-trust anim a4">
+        <span class="hero-chip"><i>✓</i> 到厂实拍</span>
+        <span class="hero-chip"><i>✓</i> 透明收费</span>
+        <span class="hero-chip"><i>✓</i> 数据可追踪</span>
+      </div>
+    </div>
+    <div class="hero-scroll-cta" id="heroScrollCta" onclick="document.getElementById('secVideos').scrollIntoView({behavior:'smooth'})">
+      <span>向下滑动查看更多</span>
+      <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+
+  <!-- ===== VIDEO SHOWCASE ===== -->
+  <section class="sec videos reveal" id="secVideos">
+    <div class="sec-head">
+      <div class="sec-tag">Video Showcase</div>
+      <h2 class="sec-title">案例视频展示</h2>
+      <p class="sec-sub">真实到厂拍摄，让海外买家看到你的硬实力</p>
+    </div>
+
+    <div class="video-scroll">
+
+      <!-- 1. 室外灯工厂 -->
+      <div class="video-card">
+        <div class="video-wrapper" onclick="playVideo(this)">
+          <video class="video-player" preload="none" playsinline webkit-playsinline loop poster="./assets/root-media/poster-outdoor-lamp.jpg">
+            <source data-src="./assets/root-media/outdoor-lamp-factory.mp4" type="video/mp4">
+          </video>
+          <div class="video-cover theme-outdoor" style="background-image:url('./assets/root-media/poster-outdoor-lamp.jpg')">
+            <div class="cover-bg"><div class="cb-layer1"></div><div class="cb-layer2"></div></div>
+            <div class="cover-pattern"></div>
+            <div class="cover-deco d1"></div>
+            <div class="cover-deco d2"></div>
+            <div class="cover-tag">室外照明</div>
+            <div class="cover-title">室外灯工厂</div>
+            <div class="play-btn"></div>
+            <div class="play-pulse"></div>
+          </div>
+          <div class="replay-btn" onclick="replayVideo(event, this)"></div>
+          <div class="mute-btn" onclick="toggleMute(event, this)"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"./></svg></div>
+          <div class="video-label">
+            <div class="v-title">室外灯工厂</div>
+            <div class="v-meta">
+              <span class="v-dur">▶ 实拍</span>
+              <span class="v-bee">Rich Bee</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 中华灯工厂 -->
+      <div class="video-card">
+        <div class="video-wrapper" onclick="playVideo(this)">
+          <video class="video-player" preload="none" playsinline webkit-playsinline loop poster="./assets/root-media/poster-chinese-lamp.jpg">
+            <source data-src="./assets/root-media/chinese-lamp-factory.mp4" type="video/mp4">
+          </video>
+          <div class="video-cover theme-outdoor" style="background-image:url('./assets/root-media/poster-chinese-lamp.jpg')">
+            <div class="cover-bg"><div class="cb-layer1"></div><div class="cb-layer2"></div></div>
+            <div class="cover-pattern"></div>
+            <div class="cover-deco d1"></div>
+            <div class="cover-deco d2"></div>
+            <div class="cover-tag">市政照明</div>
+            <div class="cover-title">中华灯工厂</div>
+            <div class="play-btn"></div>
+            <div class="play-pulse"></div>
+          </div>
+          <div class="replay-btn" onclick="replayVideo(event, this)"></div>
+          <div class="mute-btn" onclick="toggleMute(event, this)"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"./></svg></div>
+          <div class="video-label">
+            <div class="v-title">中华灯工厂</div>
+            <div class="v-meta">
+              <span class="v-dur">▶ 实拍</span>
+              <span class="v-bee">Rich Bee</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 摄影灯工厂 -->
+      <div class="video-card">
+        <div class="video-wrapper" onclick="playVideo(this)">
+          <video class="video-player" preload="none" playsinline webkit-playsinline loop poster="./assets/root-media/poster-studio-light.jpg">
+            <source data-src="./assets/root-media/studio-light-factory.mp4" type="video/mp4">
+          </video>
+          <div class="video-cover theme-lighting" style="background-image:url('./assets/root-media/poster-studio-light.jpg')">
+            <div class="cover-bg"><div class="cb-layer1"></div><div class="cb-layer2"></div></div>
+            <div class="cover-pattern"></div>
+            <div class="cover-deco d1"></div>
+            <div class="cover-deco d2"></div>
+            <div class="cover-tag">LED · 摄影灯</div>
+            <div class="cover-title">摄影灯工厂</div>
+            <div class="play-btn"></div>
+            <div class="play-pulse"></div>
+          </div>
+          <div class="replay-btn" onclick="replayVideo(event, this)"></div>
+          <div class="mute-btn" onclick="toggleMute(event, this)"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"./></svg></div>
+          <div class="video-label">
+            <div class="v-title">摄影灯工厂</div>
+            <div class="v-meta">
+              <span class="v-dur">▶ 实拍</span>
+              <span class="v-bee">Rich Bee</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 电子配件工厂 -->
+      <div class="video-card">
+        <div class="video-wrapper" onclick="playVideo(this)">
+          <video class="video-player" preload="none" playsinline webkit-playsinline loop poster="./assets/root-media/poster-electronics.jpg">
+            <source data-src="./assets/root-media/electronics-factory.mp4" type="video/mp4">
+          </video>
+          <div class="video-cover theme-electronics" style="background-image:url('./assets/root-media/poster-electronics.jpg')">
+            <div class="cover-bg"><div class="cb-layer1"></div><div class="cb-layer2"></div></div>
+            <div class="cover-pattern"></div>
+            <div class="cover-deco d1"></div>
+            <div class="cover-deco d2"></div>
+            <div class="cover-tag">电子配件</div>
+            <div class="cover-title">电子配件工厂</div>
+            <div class="play-btn"></div>
+            <div class="play-pulse"></div>
+          </div>
+          <div class="replay-btn" onclick="replayVideo(event, this)"></div>
+          <div class="mute-btn" onclick="toggleMute(event, this)"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"./></svg></div>
+          <div class="video-label">
+            <div class="v-title">电子配件工厂</div>
+            <div class="v-meta">
+              <span class="v-dur">▶ 实拍</span>
+              <span class="v-bee">Rich Bee</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. 电柜外壳工厂 -->
+      <div class="video-card">
+        <div class="video-wrapper" onclick="playVideo(this)">
+          <video class="video-player" preload="none" playsinline webkit-playsinline loop poster="./assets/root-media/poster-electrical-cabinet.jpg">
+            <source data-src="./assets/root-media/electrical-cabinet-factory.mp4" type="video/mp4">
+          </video>
+          <div class="video-cover theme-cabinet" style="background-image:url('./assets/root-media/poster-electrical-cabinet.jpg')">
+            <div class="cover-bg"><div class="cb-layer1"></div><div class="cb-layer2"></div></div>
+            <div class="cover-pattern"></div>
+            <div class="cover-deco d1"></div>
+            <div class="cover-deco d2"></div>
+            <div class="cover-tag">五金制造</div>
+            <div class="cover-title">电柜外壳工厂</div>
+            <div class="play-btn"></div>
+            <div class="play-pulse"></div>
+          </div>
+          <div class="replay-btn" onclick="replayVideo(event, this)"></div>
+          <div class="mute-btn" onclick="toggleMute(event, this)"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"./></svg></div>
+          <div class="video-label">
+            <div class="v-title">电柜外壳工厂</div>
+            <div class="v-meta">
+              <span class="v-dur">▶ 实拍</span>
+              <span class="v-bee">Rich Bee</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. 海外IP（横屏）-->
+      <div class="video-card wide">
+        <div class="video-wrapper" onclick="playVideo(this)">
+          <video class="video-player" preload="none" playsinline webkit-playsinline loop poster="./assets/root-media/poster-overseas-ip.jpg">
+            <source data-src="./assets/root-media/overseas-ip.mp4" type="video/mp4">
+          </video>
+          <div class="video-cover theme-ip" style="background-image:url('./assets/root-media/poster-overseas-ip.jpg')">
+            <div class="cover-bg"><div class="cb-layer1"></div><div class="cb-layer2"></div></div>
+            <div class="cover-pattern"></div>
+            <div class="cover-deco d1"></div>
+            <div class="cover-deco d2"></div>
+            <div class="cover-tag">海外IP</div>
+            <div class="cover-title">海外IP</div>
+            <div class="play-btn"></div>
+            <div class="play-pulse"></div>
+          </div>
+          <div class="replay-btn" onclick="replayVideo(event, this)"></div>
+          <div class="mute-btn" onclick="toggleMute(event, this)"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"./></svg></div>
+          <div class="video-label">
+            <div class="v-title">海外IP</div>
+            <div class="v-meta">
+              <span class="v-dur">▶ 讲解</span>
+              <span class="v-bee">OPHELIA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="video-tip">← 拖动滑动查看全部 6 个案例视频 · 点击播放 →</div>
+  </section>
+
+  <!-- ===== CASE STUDIES ===== -->
+  <section class="sec cases reveal" id="secCases">
+    <div class="sec-head">
+      <div class="sec-tag">Case Studies</div>
+      <h2 class="sec-title">案例展示</h2>
+      <p class="sec-sub">独立站 + 社媒矩阵，用数据说话</p>
+    </div>
+
+    <div class="case-stack" id="caseAccordion">
+
+      <!-- Case 1: 五金制品 -->
+      <div class="case-card open">
+        <div class="case-card-header" onclick="window._caseToggle(this)">
+          <h3><span class="case-tag">五金材料</span>独立站+社媒获客</h3>
+          <svg class="prc-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="case-card-body">
+          <div class="case-card-inner">
+            <div class="safari-frame">
+              <div class="safari-bar">
+                <div class="safari-dots">
+                  <span class="safari-dot r"></span>
+                  <span class="safari-dot y"></span>
+                  <span class="safari-dot g"></span>
+                </div>
+                <div class="safari-url">
+                  <span class="lock-icon">🔒</span>
+                  <span class="url-text">fengrao.creathub.com</span>
+                </div>
+                <div class="safari-share">↩</div>
+              </div>
+              <div class="safari-content">
+                <div class="site-scroll">
+                  <div class="site-page"><img src="./cases/wujin-site.jpg" alt="五金独立站"></div>
+                </div>
+                <div class="inquiry-float">
+                  <div class="inquiry-badge">NEW</div>
+                  <img src="./cases/wujin-inquiry.gif" alt="五金询盘">
+                </div>
+              </div>
+            </div>
+            <div class="case-body">
+              <p class="case-quote">通过工厂实拍内容展示生产线与品控流程，配合独立站专业形象，持续吸引海外采购商主动询盘。</p>
+              <div class="case-metrics">
+                <div class="cm"><div class="cm-val">↑ 340%</div><div class="cm-lab">询盘增长</div></div>
+                <div class="cm"><div class="cm-val">6个月</div><div class="cm-lab">起效周期</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case 2: LED照明 -->
+      <div class="case-card">
+        <div class="case-card-header" onclick="window._caseToggle(this)">
+          <h3><span class="case-tag orange">LED灯具</span>定制站+全平台矩阵</h3>
+          <svg class="prc-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="case-card-body">
+          <div class="case-card-inner">
+            <div class="safari-frame">
+              <div class="safari-bar">
+                <div class="safari-dots">
+                  <span class="safari-dot r"></span>
+                  <span class="safari-dot y"></span>
+                  <span class="safari-dot g"></span>
+                </div>
+                <div class="safari-url">
+                  <span class="lock-icon">🔒</span>
+                  <span class="url-text">fengrao.creathub.com</span>
+                </div>
+                <div class="safari-share">↩</div>
+              </div>
+              <div class="safari-content">
+                <div class="site-scroll" data-auto-scroll>
+                  <div class="site-page"><img src="./cases/led-site-1.jpg" alt="LED独立站-1"></div>
+                  <div class="site-page"><img src="./cases/led-site-2.jpg" alt="LED独立站-2"></div>
+                </div>
+                <div class="site-dots"><span class="active"></span><span></span></div>
+                <div class="inquiry-float">
+                  <div class="inquiry-badge">NEW</div>
+                  <img src="./cases/led-inquiry.gif" alt="LED询盘">
+                </div>
+              </div>
+            </div>
+            <div class="case-body">
+              <p class="case-quote">打造专业定制类独立站，配合工厂实拍视频多平台分发，让海外买家直观感受灯具生产实力与定制能力。</p>
+              <div class="case-metrics">
+                <div class="cm"><div class="cm-val">50万+</div><div class="cm-lab">视频播放量</div></div>
+                <div class="cm"><div class="cm-val">156个</div><div class="cm-lab">新增海外客户</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case 3: 家具高定 -->
+      <div class="case-card">
+        <div class="case-card-header" onclick="window._caseToggle(this)">
+          <h3><span class="case-tag green">家具高定</span>品牌独立站</h3>
+          <svg class="prc-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="case-card-body">
+          <div class="case-card-inner">
+            <div class="safari-frame">
+              <div class="safari-bar">
+                <div class="safari-dots">
+                  <span class="safari-dot r"></span>
+                  <span class="safari-dot y"></span>
+                  <span class="safari-dot g"></span>
+                </div>
+                <div class="safari-url">
+                  <span class="lock-icon">🔒</span>
+                  <span class="url-text">fengrao.creathub.com</span>
+                </div>
+                <div class="safari-share">↩</div>
+              </div>
+              <div class="safari-content">
+                <div class="site-scroll" data-auto-scroll>
+                  <div class="site-page"><img src="./cases/furniture-site-1.jpg" alt="家具独立站-1"></div>
+                  <div class="site-page"><img src="./cases/furniture-site-2.jpg" alt="家具独立站-2"></div>
+                </div>
+                <div class="site-dots"><span class="active"></span><span></span></div>
+              </div>
+            </div>
+            <div class="case-body">
+              <p class="case-quote">以高端定制家具为定位打造品牌独立站，通过精美产品图库与工厂实拍内容，建立海外买家对中国家具制造的信任。</p>
+              <div class="case-metrics">
+                <div class="cm"><div class="cm-val">↑ 200%</div><div class="cm-lab">站点访问量</div></div>
+                <div class="cm"><div class="cm-val">持续</div><div class="cm-lab">B端询盘增长</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case 4: 美发行业 -->
+      <div class="case-card">
+        <div class="case-card-header" onclick="window._caseToggle(this)">
+          <h3><span class="case-tag purple">美发设备</span>独立站+社媒获客</h3>
+          <svg class="prc-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="case-card-body">
+          <div class="case-card-inner">
+            <div class="safari-frame">
+              <div class="safari-bar">
+                <div class="safari-dots">
+                  <span class="safari-dot r"></span>
+                  <span class="safari-dot y"></span>
+                  <span class="safari-dot g"></span>
+                </div>
+                <div class="safari-url">
+                  <span class="lock-icon">🔒</span>
+                  <span class="url-text">fengrao.creathub.com</span>
+                </div>
+                <div class="safari-share">↩</div>
+              </div>
+              <div class="safari-content">
+                <div class="site-scroll">
+                  <div class="site-page"><img src="./cases/hair-site.jpg" alt="美发独立站"></div>
+                </div>
+                <div class="inquiry-float">
+                  <div class="inquiry-badge">NEW</div>
+                  <img src="./cases/hair-inquiry.gif" alt="美发询盘">
+                </div>
+              </div>
+            </div>
+            <div class="case-body">
+              <p class="case-quote">通过产品实拍与使用场景视频建立海外信任感，独立站承接社媒流量，形成稳定的海外采购询盘来源。</p>
+              <div class="case-metrics">
+                <div class="cm"><div class="cm-val">↑ 280%</div><div class="cm-lab">询盘增长</div></div>
+                <div class="cm"><div class="cm-val">4个月</div><div class="cm-lab">起效周期</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case 5: 电器设备 -->
+      <div class="case-card">
+        <div class="case-card-header" onclick="window._caseToggle(this)">
+          <h3><span class="case-tag red">电器设备</span>独立站出海</h3>
+          <svg class="prc-chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="case-card-body">
+          <div class="case-card-inner">
+            <div class="safari-frame">
+              <div class="safari-bar">
+                <div class="safari-dots">
+                  <span class="safari-dot r"></span>
+                  <span class="safari-dot y"></span>
+                  <span class="safari-dot g"></span>
+                </div>
+                <div class="safari-url">
+                  <span class="lock-icon">🔒</span>
+                  <span class="url-text">fengrao.creathub.com</span>
+                </div>
+                <div class="safari-share">↩</div>
+              </div>
+              <div class="safari-content">
+                <div class="site-scroll">
+                  <div class="site-page"><img src="./cases/electrical-site.jpg" alt="电器设备独立站"></div>
+                </div>
+              </div>
+            </div>
+            <div class="case-body">
+              <p class="case-quote">为电器设备制造商打造专业英文独立站，突出产品参数与认证资质，配合工厂视频提升海外买家信任度。</p>
+              <div class="case-metrics">
+                <div class="cm"><div class="cm-val">↓ 55%</div><div class="cm-lab">获客成本</div></div>
+                <div class="cm"><div class="cm-val">104个</div><div class="cm-lab">新增海外客户</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <button class="case-expand-btn" id="caseExpandBtn" onclick="this.parentElement.classList.add('cases-expanded');this.remove()">查看更多案例 <svg width="16" height="16" viewBox="0 0 20 20" fill="none" style="vertical-align:-2px"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </section>
+
+  <!-- ===== SERVICE FLOW ===== -->
+  <section class="sec service-flow reveal" id="secServiceFlow">
+    <div class="sec-head">
+      <div class="sec-tag">How We Work</div>
+      <h2 class="sec-title">服务流程</h2>
+      <p class="sec-sub">从诊断到追踪，全程托管的4步出海方法</p>
+    </div>
+    <div class="flow-timeline">
+      <div class="flow-tl-item">
+        <div class="flow-tl-left"><div class="flow-tl-num">01</div><div class="flow-tl-line"></div></div>
+        <div class="flow-tl-body">
+          <h4>出海诊断</h4>
+          <p>全面评估工厂产品、目标市场与竞争格局，输出定制化出海可行性报告与建议方案。</p>
+        </div>
+      </div>
+      <div class="flow-tl-item">
+        <div class="flow-tl-left"><div class="flow-tl-num">02</div><div class="flow-tl-line"></div></div>
+        <div class="flow-tl-body">
+          <h4>到厂拍摄</h4>
+          <p>省广电专业团队上门实拍，一天出产30+条国际化视频内容，展现真实工厂实力。</p>
+        </div>
+      </div>
+      <div class="flow-tl-item">
+        <div class="flow-tl-left"><div class="flow-tl-num">03</div><div class="flow-tl-line"></div></div>
+        <div class="flow-tl-body">
+          <h4>多平台运营</h4>
+          <p>TikTok、YouTube、Instagram、LinkedIn等8大平台同步分发，持续曝光触达全球采购商。</p>
+        </div>
+      </div>
+      <div class="flow-tl-item last">
+        <div class="flow-tl-left"><div class="flow-tl-num active">04</div></div>
+        <div class="flow-tl-body">
+          <h4>数据追踪</h4>
+          <p>月度数据报告追踪曝光、互动与询盘转化，持续优化运营策略实现增长。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CUSTOMER REVIEWS ===== -->
+  <!-- ===== TEAM ===== -->
+  <section class="sec team reveal" id="secTeam">
+    <div class="team-video-bg">
+      <video data-src="./assets/root-media/studio-light-factory.mp4" muted loop playsinline webkit-playsinline preload="none"></video>
+      <video data-src="./assets/root-media/chinese-lamp-factory.mp4" muted loop playsinline webkit-playsinline preload="none"></video>
+      <video data-src="./assets/root-media/outdoor-lamp-factory.mp4" muted loop playsinline webkit-playsinline preload="none"></video>
+      <video data-src="./assets/root-media/electronics-factory.mp4" muted loop playsinline webkit-playsinline preload="none"></video>
+      <video data-src="./assets/root-media/electrical-cabinet-factory.mp4" muted loop playsinline webkit-playsinline preload="none"></video>
+      <video data-src="./assets/root-media/overseas-ip.mp4" muted loop playsinline webkit-playsinline preload="none"></video>
+      <div class="team-video-overlay"></div>
+    </div>
+    <div class="sec-head">
+      <div class="sec-tag">Who We Are</div>
+      <h2 class="sec-title">团队概览</h2>
+      <p class="sec-sub">做过外贸、跑过工厂、懂内容——每个人都在一线干活</p>
+    </div>
+
+    <div class="team-grid">
+      <div class="t-card">
+        <div class="t-avatar a2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0H5a2 2 0 01-2-2v-4m6 6h10a2 2 0 002-2v-4M3 9h18M3 15h18"/></svg></div>
+        <div class="t-name">后端团队</div>
+        <div class="t-role">供应链 · 品控 · 交付</div>
+        <div class="t-desc">常年跑产线、看品控、对接生产排期，确保拍到的内容真实反映工厂的硬实力</div>
+      </div>
+      <div class="t-card">
+        <div class="t-avatar a3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+        <div class="t-name">外联团队</div>
+        <div class="t-role">海外内容 · 客户对接</div>
+        <div class="t-desc">负责海外文案、脚本语言把关与客户沟通，让内容说的是买家听得懂、信得过的话</div>
+      </div>
+      <div class="t-card">
+        <div class="t-avatar a4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg></div>
+        <div class="t-name">内容团队</div>
+        <div class="t-role">拍摄 · 剪辑 · 运营</div>
+        <div class="t-desc">到厂实拍、后期剪辑、平台发布与数据追踪，一条龙把内容从工厂搬到海外买家屏幕上</div>
+      </div>
+      <div class="t-card">
+        <div class="t-avatar a1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div class="t-name">独立站架构师</div>
+        <div class="t-role">建站 · SEO · 转化</div>
+        <div class="t-desc">从域名搭建到页面设计、SEO优化与询盘转化链路，帮工厂在海外建起自己的品牌门面</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEAM PHOTOS ===== -->
+  <section class="sec team-photos reveal" id="secTeamPhotos">
+    <div class="team-keyword-bg" id="teamKeywordBg" aria-hidden="true"></div>
+    <div class="sec-head">
+      <div class="sec-tag">Rich Bee in Action</div>
+      <h2 class="sec-title">团队风采</h2>
+      <p class="sec-sub">客户讨论、出差拍摄、内容制作</p>
+    </div>
+
+    <div class="team-thumb-wall" id="teamThumbWall">
+      <div class="team-thumb-item"><video preload="none" muted playsinline webkit-playsinline loop></video><div class="team-thumb-art"></div></div>
+    </div>
+  </section>
+
+  <!-- ===== INDUSTRIES ===== -->
+  <section class="sec industries reveal" id="secIndustries">
+    <div class="sec-head">
+      <div class="sec-tag">Industries</div>
+      <h2 class="sec-title">覆盖主流制造业品类</h2>
+    </div>
+    <div class="ind-tags">
+      <span class="ind-tag"><i class="ind-icon" style="background:#B87333"></i> 五金制品</span>
+      <span class="ind-tag"><i class="ind-icon" style="background:#F2A922"></i> LED照明</span>
+      <span class="ind-tag"><i class="ind-icon" style="background:#8B6914"></i> 家具家居</span>
+      <span class="ind-tag"><i class="ind-icon" style="background:#4A6CF7"></i> 电子产品</span>
+      <span class="ind-tag"><i class="ind-icon" style="background:#E09000"></i> 电气设备</span>
+      <span class="ind-tag"><i class="ind-icon" style="background:#CD7F32"></i> 建材</span>
+      <span class="ind-tag"><i class="ind-icon" style="background:#3D3D5C"></i> 汽配</span>
+      <span class="ind-tag"><i class="ind-icon" style="background:#7B61FF"></i> 纺织服装</span>
+      <span class="ind-tag"><i class="ind-icon" style="background:#E84545"></i> 玩具</span>
+      <span class="ind-tag"><i class="ind-icon" style="background:#2ECC71"></i> 机械设备</span>
+      <span class="ind-tag"><i class="ind-icon" style="background:#1B9E5A"></i> 包装材料</span>
+      <span class="ind-tag"><i class="ind-icon" style="background:#4A6CF7"></i> 化工制品</span>
+    </div>
+  </section>
+
+  <!-- ===== FREE DIAGNOSIS CTA ===== -->
+  <section class="sec pricing reveal" id="pricing">
+    <div class="prc-group prc-cta open" style="max-width:400px;margin:0 auto">
+      <div class="prc-group-body" style="max-height:none">
+        <div class="prc-group-items" style="padding-top:14px">
+          <div class="prc-row prc-hl">
+            <div class="prc-dot"></div>
+            <div class="prc-row-info">
+              <div class="prc-row-name">出海体检</div>
+              <div class="prc-row-sub">深度产品&amp;市场报告</div>
+              <div class="prc-row-cycle">3个工作日</div>
+            </div>
+            <div class="prc-row-right"><div class="prc-row-price">免费</div></div>
+          </div>
+        </div>
+      </div>
+      <a class="prc-cta-btn" href="tel:13117310045">立即预约免费诊断<span>深度产品&amp;市场报告</span></a>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta reveal" id="contactSection">
+    <h2>你的产品值得<br>被全世界看见</h2>
+    <p class="cta-desc">一通电话，了解你的工厂最适合的出海方案<br>免费获取出海可行性诊断报告</p>
+
+    <a class="cta-phone" href="tel:13117310045">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="white"/></svg>
+      131 1731 0045
+    </a>
+
+    <div class="cta-qr">
+      <div class="qr-placeholder">
+        <img class="cta-qr-img" src="./assets/qrcode-wechat.png" alt="微信二维码">
+      </div>
+      <p class="qr-tip">微信扫码添加，了解更多</p>
+    </div>
+
+    <div class="cta-trust">
+      <span>透明收费</span>
+      <span>到厂实拍</span>
+      <span>效果可追踪</span>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <img class="footer-logo" src="./assets/root-media/layout-combo.png" alt="蜂饶出海 Logo">
+    </div>
+    <div class="footer-co">湖南润宁企业管理有限公司</div>
+    <div class="footer-copy">© 2025 Rich Bee Global. All rights reserved.</div>
+  </footer>
+
+  <!-- ===== FLOATING CONTACT BUTTON ===== -->
+  <div class="float-contact" id="floatContact">
+    <button class="float-btn" id="floatBtn" type="button">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="white"/></svg>
+    </button>
+    <div class="float-panel" id="floatPanel">
+      <a class="float-option" href="tel:13117310045">
+        <span class="float-opt-icon phone-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg></span>
+        131 1731 0045
+      </a>
+      <div class="float-option wechat-opt" onclick="document.getElementById('contactSection').scrollIntoView({behavior:'smooth'})">
+        <span class="float-opt-icon wechat-icon">微</span>
+        微信扫码咨询
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const s = document.documentElement.scrollTop;
+    const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    document.getElementById('pbar').style.width = (s / h * 100) + '%';
+  });
+
+  // Reveal on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Stagger grid children
+  function staggerChildren(parentSelector, childSelector, delay = 100) {
+    const parentObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll(childSelector).forEach((child, i) => {
+            child.style.opacity = '0';
+            child.style.transform = 'translateY(16px)';
+            setTimeout(() => {
+              child.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
+              child.style.opacity = '1';
+              child.style.transform = 'translateY(0)';
+            }, i * delay);
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(parentSelector).forEach(p => parentObs.observe(p));
+  }
+
+  staggerChildren('.team-grid', '.t-card', 100);
+  staggerChildren('.case-stack', '.case-card', 130);
+  staggerChildren('.ind-tags', '.ind-tag', 40);
+  staggerChildren('.flow-timeline', '.flow-tl-item', 120);
+
+
+  // 案例展示（手风琴折叠）
+  window._caseToggle = function(header) {
+    var card = header.parentElement;
+    var root = document.getElementById('caseAccordion');
+    var isOpen = card.classList.contains('open');
+    root.querySelectorAll('.case-card').forEach(function(c) { c.classList.remove('open'); });
+    if (!isOpen) card.classList.add('open');
+  };
+
+
+  // Hero iOS 液态玻璃手势跟随
+  (function() {
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    function applyFromClient(clientX, clientY) {
+      const rect = hero.getBoundingClientRect();
+      const x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      const y = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+      hero.style.setProperty('--glass-x', (x * 100).toFixed(2) + '%');
+      hero.style.setProperty('--glass-y', (y * 100).toFixed(2) + '%');
+      hero.style.setProperty('--glass-tilt-x', ((x - 0.5) * 7.2).toFixed(2) + 'deg');
+      hero.style.setProperty('--glass-tilt-y', ((0.5 - y) * 6.4).toFixed(2) + 'deg');
+    }
+
+    function resetGlass() {
+      hero.style.setProperty('--glass-x', '50%');
+      hero.style.setProperty('--glass-y', '40%');
+      hero.style.setProperty('--glass-tilt-x', '0deg');
+      hero.style.setProperty('--glass-tilt-y', '0deg');
+    }
+
+    hero.addEventListener('mousemove', e => applyFromClient(e.clientX, e.clientY));
+    hero.addEventListener('mouseleave', resetGlass);
+    hero.addEventListener('touchstart', e => {
+      if (!e.touches || !e.touches[0]) return;
+      applyFromClient(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    hero.addEventListener('touchmove', e => {
+      if (!e.touches || !e.touches[0]) return;
+      applyFromClient(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    hero.addEventListener('touchend', resetGlass, { passive: true });
+    hero.addEventListener('touchcancel', resetGlass, { passive: true });
+  })();
+
+
+  // 团队背景视频速切
+  (function() {
+    const bg = document.querySelector('.team-video-bg');
+    if (!bg) return;
+    const videos = bg.querySelectorAll('video');
+    if (!videos.length) return;
+    let current = 0;
+    const SWITCH_INTERVAL = 3000;
+
+    function ensureLoaded(video) {
+      if (!video.src && video.dataset.src) {
+        video.src = video.dataset.src;
+        video.load();
+      }
+    }
+
+    function randomSeek(video) {
+      var d = video.duration;
+      if (Number.isFinite(d) && d > 4) video.currentTime = Math.random() * (d - 4);
+    }
+
+    videos.forEach(function(v) {
+      v.addEventListener('loadedmetadata', function() { randomSeek(v); });
+    });
+
+    function switchVideo() {
+      videos.forEach(function(v) { v.classList.remove('active'); });
+      var video = videos[current];
+      ensureLoaded(video);
+      video.classList.add('active');
+      randomSeek(video);
+      video.play().catch(function(){});
+      // preload next one
+      var next = videos[(current + 1) % videos.length];
+      ensureLoaded(next);
+      current = (current + 1) % videos.length;
+    }
+
+    let timer = null;
+    const teamObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          switchVideo();
+          timer = setInterval(switchVideo, SWITCH_INTERVAL);
+        } else {
+          clearInterval(timer);
+          videos.forEach(v => { v.pause(); v.classList.remove('active'); });
+        }
+      });
+    }, { threshold: 0.1 });
+    teamObs.observe(document.querySelector('.team'));
+  })();
+
+  // ===== 案例展示多页自动滑动 =====
+  document.querySelectorAll('.site-scroll[data-auto-scroll]').forEach(scroll => {
+    const pages = scroll.querySelectorAll('.site-page');
+    const dotsContainer = scroll.parentElement.querySelector('.site-dots');
+    if (pages.length < 2) return;
+    let currentPage = 0;
+    setInterval(() => {
+      currentPage = (currentPage + 1) % pages.length;
+      scroll.scrollTo({ left: scroll.clientWidth * currentPage, behavior: 'smooth' });
+      if (dotsContainer) {
+        dotsContainer.querySelectorAll('span').forEach((d, i) => {
+          d.classList.toggle('active', i === currentPage);
+        });
+      }
+    }, 3500);
+  });
+
+  // ===== 团队风采关键词背景 =====
+  (function() {
+    const bg = document.getElementById('teamKeywordBg');
+    if (!bg) return;
+    const keywords = [
+      '制造业','智能制造','五金','照明','家具','建材','纺织','汽配','机械','电子',
+      'Packaging','OEM','ODM','B2B','Sourcing','Factory Tour','Lead Time','Quality Control','Supply Chain','Industrial Design',
+      'Manufacturing','Branding','Cross-border','E-commerce','Custom Production','ISO Certified','Export Ready','Bulk Order','Prototype','Production Line',
+      'Fabrik','Lieferkette','Qualitat','Grosshandel','Nachhaltigkeit','Marca','Comercio','Logistica','Fabricacion','Personalizacion',
+      'Usine','Exportation','Conception','Qualite','Industrie','Fabbrica','Produzione','Catena di fornitura','Esportazione','Personalizzazione'
+    ];
+    const sizeClass = ['kw-lg', 'kw-md', 'kw-sm'];
+    keywords.forEach((word, i) => {
+      const el = document.createElement('span');
+      el.textContent = word;
+      el.className = sizeClass[i % sizeClass.length];
+      el.style.top = (4 + (i % 10) * 9.2) + '%';
+      el.style.left = (-8 + (i * 17) % 116) + '%';
+      el.style.animationDuration = (8 + (i % 8) * 0.8) + 's';
+      el.style.animationDelay = (-(i % 7) * 0.65) + 's';
+      bg.appendChild(el);
+    });
+  })();
+
+  // ===== 团队风采缩略图轮切（打乱一次后循环播放） =====
+  (function() {
+    const wall = document.getElementById('teamThumbWall');
+    if (!wall) return;
+    const items = Array.from(wall.querySelectorAll('.team-thumb-item'));
+    if (!items.length) return;
+    const videoPool = [
+      './teamgallery_v2/clip002.mp4',
+      './teamgallery_v2/clip003.mp4',
+      './teamgallery_v2/clip004.mp4',
+      './teamgallery_v2/clip005.mp4',
+      './teamgallery_v2/clip006.mp4',
+      './teamgallery_v2/clip007.mp4',
+      './teamgallery_v2/clip008.mp4',
+      './teamgallery_v2/clip009.mp4',
+      './teamgallery_v2/clip010.mp4',
+      './teamgallery_v2/clip012.mp4',
+      './teamgallery_v2/clip013.mp4',
+      './teamgallery_v2/clip014.mp4',
+    ];
+    const uniquePool = Array.from(new Set(videoPool));
+    const slotStates = new Map();
+    let isInView = false;
+    const SWITCH_INTERVAL = 2600;
+
+    function shuffleOnce(list) {
+      const arr = list.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    const cycleOrder = shuffleOnce(uniquePool);
+    if (!cycleOrder.length) return;
+
+    function clearSlot(item) {
+      const state = slotStates.get(item);
+      if (!state) return;
+      clearInterval(state.timer);
+      slotStates.delete(item);
+    }
+
+    function renderAt(item, index) {
+      const video = item.querySelector('video');
+      if (!video) return;
+      item.classList.remove('mode-cartoon', 'mode-abstract', 'mode-art');
+      const safeIndex = ((index % cycleOrder.length) + cycleOrder.length) % cycleOrder.length;
+      item.dataset.poolIndex = String(safeIndex);
+      video.pause();
+      video.src = cycleOrder[safeIndex];
+      video.currentTime = 0;
+      video.load();
+      video.play().catch(() => {});
+    }
+
+    function startSlot(item, startIndex) {
+      clearSlot(item);
+      let cursor = startIndex % cycleOrder.length;
+      renderAt(item, cursor);
+      const timer = setInterval(() => {
+        if (!isInView) return;
+        cursor = (cursor + 1) % cycleOrder.length;
+        renderAt(item, cursor);
+      }, SWITCH_INTERVAL);
+      slotStates.set(item, { timer, cursor });
+    }
+
+    function startAll() {
+      items.forEach((item, i) => startSlot(item, i));
+    }
+
+    function stopAll() {
+      items.forEach(item => {
+        clearSlot(item);
+        const video = item.querySelector('video');
+        if (video) video.pause();
+      });
+    }
+
+    items.forEach(item => {
+      item.addEventListener('click', () => {
+        if (!isInView) return;
+        const current = Number(item.dataset.poolIndex || 0);
+        startSlot(item, current + 1);
+      });
+    });
+
+    const thumbObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          isInView = true;
+          startAll();
+        } else {
+          isInView = false;
+          stopAll();
+        }
+      });
+    }, { threshold: 0.15 });
+
+    thumbObs.observe(wall);
+  })();
+
+  // 视频播放控制
+  function playVideo(wrapper) {
+    const video = wrapper.querySelector('.video-player');
+    const cover = wrapper.querySelector('.video-cover');
+    const replayBtn = wrapper.querySelector('.replay-btn');
+    if (!video || !cover) return;
+
+    // 如果封面已经隐藏（视频在播放），点击暂停并显示封面
+    if (cover.classList.contains('hidden')) {
+      video.pause();
+      cover.classList.remove('hidden');
+      if (replayBtn) replayBtn.classList.remove('visible');
+      const mb = wrapper.querySelector('.mute-btn');
+      if (mb) mb.classList.remove('visible');
+      return;
+    }
+
+    // 暂停所有其他视频并恢复封面
+    document.querySelectorAll('.video-wrapper').forEach(w => {
+      if (w !== wrapper) {
+        const v = w.querySelector('.video-player');
+        const c = w.querySelector('.video-cover');
+        const r = w.querySelector('.replay-btn');
+        const m = w.querySelector('.mute-btn');
+        if (v) v.pause();
+        if (c) c.classList.remove('hidden');
+        if (r) r.classList.remove('visible');
+        if (m) m.classList.remove('visible');
+      }
+    });
+
+    const muteBtn = wrapper.querySelector('.mute-btn');
+    const playBtn = wrapper.querySelector('.play-btn');
+
+    function doPlay() {
+      cover.classList.add('hidden');
+      if (replayBtn) replayBtn.classList.add('visible');
+      if (muteBtn) muteBtn.classList.add('visible');
+      if (playBtn) playBtn.classList.remove('loading');
+      video.muted = false;
+      video.volume = 1.0;
+      updateMuteIcon(muteBtn, false);
+      video.play().catch(err => {
+        video.muted = true;
+        updateMuteIcon(muteBtn, true);
+        video.play().catch(() => {
+          cover.classList.remove('hidden');
+          if (replayBtn) replayBtn.classList.remove('visible');
+          if (muteBtn) muteBtn.classList.remove('visible');
+        });
+      });
+    }
+
+    // 懒加载：首次点击时填入 src，等 canplay 再播
+    var lazySrc = video.querySelector('source[data-src]');
+    if (lazySrc && !lazySrc.getAttribute('src')) {
+      if (playBtn) playBtn.classList.add('loading');
+      lazySrc.setAttribute('src', lazySrc.dataset.src);
+      video.load();
+      video.addEventListener('canplay', function onReady() {
+        video.removeEventListener('canplay', onReady);
+        doPlay();
+      }, { once: true });
+      // 超时兜底：5秒后强制尝试播放
+      setTimeout(function() {
+        if (!cover.classList.contains('hidden')) doPlay();
+      }, 5000);
+    } else {
+      doPlay();
+    }
+  }
+
+  // 静音/取消静音
+  const svgUnmuted = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"./></svg>';
+  const svgMuted = '<svg viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"./></svg>';
+
+  function updateMuteIcon(btn, isMuted) {
+    if (!btn) return;
+    btn.innerHTML = isMuted ? svgMuted : svgUnmuted;
+  }
+
+  function toggleMute(event, btn) {
+    event.stopPropagation();
+    const wrapper = btn.closest('.video-wrapper');
+    const video = wrapper.querySelector('.video-player');
+    if (!video) return;
+    video.muted = !video.muted;
+    if (!video.muted) video.volume = 1.0;
+    updateMuteIcon(btn, video.muted);
+  }
+
+  // 重播按钮
+  function replayVideo(event, btn) {
+    event.stopPropagation();
+    const wrapper = btn.closest('.video-wrapper');
+    const video = wrapper.querySelector('.video-player');
+    if (video) {
+      video.currentTime = 0;
+      video.play();
+    }
+  }
+
+  // 鼠标拖拽横向滚动（解决电脑端无法滑动）
+  const videoScroll = document.querySelector('.video-scroll');
+  if (videoScroll) {
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+    let hasDragged = false;
+
+    videoScroll.addEventListener('mousedown', (e) => {
+      isDown = true;
+      hasDragged = false;
+      videoScroll.classList.add('dragging');
+      startX = e.pageX - videoScroll.offsetLeft;
+      scrollLeft = videoScroll.scrollLeft;
+    });
+
+    videoScroll.addEventListener('mouseleave', () => {
+      isDown = false;
+      videoScroll.classList.remove('dragging');
+    });
+
+    videoScroll.addEventListener('mouseup', (e) => {
+      isDown = false;
+      videoScroll.classList.remove('dragging');
+      // 如果拖拽过，阻止点击事件触发播放
+      if (hasDragged) {
+        e.stopPropagation();
+      }
+    });
+
+    videoScroll.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - videoScroll.offsetLeft;
+      const walk = (x - startX) * 2;
+      if (Math.abs(walk) > 5) hasDragged = true;
+      videoScroll.scrollLeft = scrollLeft - walk;
+    });
+
+    // 鼠标滚轮横向滚动
+    videoScroll.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) > 0) {
+        e.preventDefault();
+        videoScroll.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+  }
+
+  // 浮动联系按钮
+  (function() {
+    var btn = document.getElementById('floatBtn');
+    var panel = document.getElementById('floatPanel');
+    var contact = document.getElementById('floatContact');
+    var hero = document.querySelector('.hero');
+    if (!btn || !contact) return;
+
+    var scrollCta = document.getElementById('heroScrollCta');
+    var floatObs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          contact.classList.remove('visible');
+          if (scrollCta) scrollCta.classList.remove('hidden');
+        } else {
+          contact.classList.add('visible');
+          if (scrollCta) scrollCta.classList.add('hidden');
+        }
+      });
+    }, { threshold: 0.1 });
+    if (hero) floatObs.observe(hero);
+
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      panel.classList.toggle('open');
+    });
+
+    document.addEventListener('click', function() {
+      panel.classList.remove('open');
+    });
+  })();
+
+</script>
+
+</body>
+</html>
